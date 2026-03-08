@@ -1,0 +1,167 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #fce4e4 0%, #ffe9e9 100%);
+  color: #4a4a4a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  text-align: center;
+}
+
+header {
+  margin-bottom: 30px;
+  animation: fadeInDown 1s ease;
+}
+
+h1 {
+  font-size: 4rem;
+  color: #d44e4e;
+  text-shadow: 2px 2px 0 #f9b5b5;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+header p {
+  font-size: 1.3rem;
+  color: #b15e5e;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 10px 25px;
+  border-radius: 50px;
+  display: inline-block;
+  backdrop-filter: blur(3px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+/* Галерея (исправлено: был тег sectioh) */
+.gallery {
+  margin: 30px 0;
+}
+
+.gallery img {
+  max-width: 80%;
+  height: auto;
+  border-radius: 30px;
+  box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  border: 5px solid white;
+}
+
+.gallery img:hover {
+  transform: scale(1.02);
+}
+
+/* Блок карточек (исправлено: был вложенный div с тем же классом) */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin: 40px 0;
+}
+
+/* Карточка */
+.cards .card {  /* Пришлось немного уточнить селектор, так как в HTML класс "cards" у section и у div */
+  background: white;
+  padding: 30px 25px;
+  border-radius: 30px;
+  box-shadow: 0 15px 25px rgba(225, 120, 120, 0.2);
+  max-width: 280px;
+  width: 100%;
+  transition: all 0.3s ease;
+  border: 2px solid #ffe2e2;
+}
+
+.cards .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 35px rgba(200, 80, 80, 0.25);
+  border-color: #f9b5b5;
+}
+
+.cards h2 {
+  color: #c75b5b;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.cards p {
+  color: #a06b6b;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+/* Кнопка (исправлено: было surprise-bth) */
+.surprise-btn {
+  background: #ff9e9e;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 15px 40px;
+  border-radius: 60px;
+  cursor: pointer;
+  box-shadow: 0 8px 0 #b45b5b, 0 10px 20px rgba(0,0,0,0.1);
+  transition: all 0.1s ease;
+  margin: 30px 0 20px;
+  border: 2px solid #ffe0e0;
+}
+
+.surprise-btn:hover {
+  background: #ff8585;
+  transform: translateY(2px);
+  box-shadow: 0 6px 0 #b45b5b, 0 12px 20px rgba(0,0,0,0.1);
+}
+
+.surprise-btn:active {
+  transform: translateY(8px);
+  box-shadow: 0 0 0 #b45b5b, 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Скрытый сюрприз */
+.surprise {
+  background: #fff0d4;
+  padding: 25px 40px;
+  border-radius: 50px;
+  font-size: 2rem;
+  color: #b34b4b;
+  font-weight: bold;
+  border: 3px dashed #f7b2b2;
+  margin-top: 20px;
+  display: none; /* Скрыт по умолчанию */
+  animation: pop 0.5s ease;
+  box-shadow: 0 15px 25px rgba(255, 180, 180, 0.5);
+}
+
+/* Анимации */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  80% {
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
